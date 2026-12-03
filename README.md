@@ -1,6 +1,6 @@
 # Sistema de gestión de inventario para concesionario de motos
 
-Taller final de Programación Orientada a Objetos. Autora: **Ammy Gabriela Rodríguez Sandoval**.
+Taller final de Programación Avanzada. Autora: **Ammy Gabriela Rodríguez Sandoval**.
 
 ## Descripción
 
