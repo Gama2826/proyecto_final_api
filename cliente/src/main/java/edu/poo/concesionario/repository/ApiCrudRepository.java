@@ -1,0 +1,55 @@
+package edu.poo.concesionario.repository;
+
+import java.util.List;
+
+/**
+ * Implementación genérica del CRUD sobre la API. Cada repositorio concreto
+ * solo indica la ruta del recurso y la clase del modelo.
+ *
+ * @param <T> tipo del modelo que administra el repositorio
+ */
+public abstract class ApiCrudRepository<T> implements CrudRepository<T> {
+
+    /** Cantidad máxima de registros que el cliente pide por listado (máximo de la API). */
+    protected static final int LIMITE_LISTADO = 100;
+
+    protected final ApiClient apiClient;
+    protected final String recurso;
+    protected final Class<T> tipo;
+
+    /**
+     * @param apiClient cliente HTTP compartido
+     * @param recurso   ruta del recurso, por ejemplo /motos
+     * @param tipo      clase del modelo
+     */
+    protected ApiCrudRepository(ApiClient apiClient, String recurso, Class<T> tipo) {
+        this.apiClient = apiClient;
+        this.recurso = recurso;
+        this.tipo = tipo;
+    }
+
+    @Override
+    public List<T> listar() {
+        return apiClient.obtenerLista(recurso + "?limit=" + LIMITE_LISTADO, tipo);
+    }
+
+    @Override
+    public T buscarPorId(int id) {
+        return apiClient.obtener(recurso + "/" + id, tipo);
+    }
+
+    @Override
+    public T crear(T entidad) {
+        return apiClient.crear(recurso, entidad, tipo);
+    }
+
+    @Override
+    public T actualizar(int id, T entidad) {
+        return apiClient.actualizar(recurso + "/" + id, entidad, tipo);
+    }
+
+    @Override
+    public void eliminar(int id) {
+        apiClient.eliminar(recurso + "/" + id);
+    }
+}
